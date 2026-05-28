@@ -1,0 +1,50 @@
+<div class="table-container">
+
+  <h2>Employee List</h2>
+
+  <select [(ngModel)]="selectedDepartment">
+    <option value="">All Departments</option>
+    <option>IT</option>
+    <option>HR</option>
+    <option>Sales</option>
+  </select>
+
+  <table>
+
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Salary</th>
+        <th>Email</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let emp of employees | departmentFilter:selectedDepartment; let i = index">
+
+        <td>{{ emp.id }}</td>
+
+        <td>{{ emp.name | titlecase }}</td>
+
+        <td>{{ emp.department | uppercase }}</td>
+
+        <td>{{ emp.salary | currency:'INR' }}</td>
+
+        <td>{{ emp.email }}</td>
+
+        <td>
+          <button (click)="onEdit(emp, i)">Edit</button>
+          <button (click)="onDelete(i)">Delete</button>
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
